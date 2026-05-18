@@ -1,0 +1,13 @@
+SBMS Demo Login Credentials
+
+Admin
+Email: admin@sbms.local
+Password: admin123
+
+Customer
+Email: customer@sbms.local
+Password: customer123
+
+Finance Officer
+Email: finance@sbms.local
+Password: finance123

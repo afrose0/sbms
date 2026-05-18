@@ -1,0 +1,799 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>SBMS Lab Project Report</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 0;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: #eef2f6;
+      color: #1f2937;
+      font-family: "Times New Roman", Georgia, serif;
+      line-height: 1.35;
+    }
+
+    .page {
+      width: 210mm;
+      height: 297mm;
+      margin: 0 auto;
+      padding: 16mm;
+      background: white;
+      page-break-after: always;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .page:last-child {
+      page-break-after: auto;
+    }
+
+    h1,
+    h2,
+    h3 {
+      color: #0b2545;
+      margin: 0 0 8px;
+      line-height: 1.15;
+    }
+
+    h1 {
+      font-size: 28px;
+      text-align: center;
+      text-transform: uppercase;
+      letter-spacing: 0;
+    }
+
+    h2 {
+      font-size: 22px;
+      border-bottom: 2px solid #0b2545;
+      padding-bottom: 5px;
+      margin-bottom: 12px;
+    }
+
+    h3 {
+      font-size: 16px;
+      margin-top: 12px;
+    }
+
+    p {
+      margin: 0 0 8px;
+      text-align: justify;
+    }
+
+    ul,
+    ol {
+      margin: 6px 0 10px 22px;
+      padding: 0;
+    }
+
+    li {
+      margin-bottom: 4px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 8px 0 12px;
+      font-size: 13px;
+    }
+
+    th,
+    td {
+      border: 1px solid #9ca3af;
+      padding: 6px 7px;
+      vertical-align: top;
+    }
+
+    th {
+      background: #dbeafe;
+      color: #0b2545;
+      text-align: left;
+    }
+
+    .cover {
+      display: flex;
+      min-height: 258mm;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      text-align: center;
+    }
+
+    .logo-box {
+      width: 86px;
+      height: 86px;
+      display: grid;
+      place-items: center;
+      overflow: visible;
+      margin: 16px auto;
+      color: #0b2545;
+      font-weight: bold;
+      font-size: 13px;
+    }
+
+    .logo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .cover-title {
+      font-size: 29px;
+      font-weight: bold;
+      color: #0b2545;
+      text-transform: uppercase;
+      margin: 22px 0 10px;
+    }
+
+    .subtitle {
+      font-size: 17px;
+      color: #334155;
+      margin-bottom: 8px;
+      text-align: center;
+    }
+
+    .meta-grid {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      text-align: left;
+      margin-top: 14px;
+    }
+
+    .meta-card {
+      border: 1px solid #94a3b8;
+      padding: 12px;
+      min-height: 124px;
+    }
+
+    .placeholder {
+      color: #64748b;
+      font-style: italic;
+    }
+
+    .small {
+      font-size: 12px;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .diagram {
+      border: 1px solid #94a3b8;
+      padding: 10px;
+      margin: 8px 0 12px;
+      background: #f8fafc;
+    }
+
+    .diagram-title {
+      text-align: center;
+      font-weight: bold;
+      color: #0b2545;
+      margin-bottom: 8px;
+    }
+
+    .flow {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 12px;
+      text-align: center;
+    }
+
+    .box {
+      border: 1px solid #0b2545;
+      background: white;
+      padding: 7px;
+      min-height: 42px;
+      display: grid;
+      place-items: center;
+      flex: 1;
+    }
+
+    .arrow {
+      color: #0b2545;
+      font-weight: bold;
+      flex: 0 0 auto;
+    }
+
+    .erd-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      font-size: 11px;
+    }
+
+    .entity {
+      border: 1px solid #0b2545;
+      background: white;
+    }
+
+    .entity strong {
+      display: block;
+      background: #0b2545;
+      color: white;
+      padding: 4px 6px;
+    }
+
+    .entity span {
+      display: block;
+      padding: 3px 6px;
+      border-top: 1px solid #cbd5e1;
+    }
+
+    .screen-box {
+      border: 1px dashed #64748b;
+      background: #f8fafc;
+      padding: 12px;
+      min-height: 78px;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      color: #475569;
+      font-size: 12px;
+    }
+
+    .screenshot-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      margin-top: 8px;
+    }
+
+    .shot {
+      border: 1px solid #94a3b8;
+      background: #f8fafc;
+      padding: 8px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .shot img {
+      width: 100%;
+      max-height: 78mm;
+      object-fit: contain;
+      object-position: center;
+      display: block;
+      border: 1px solid #cbd5e1;
+      background: white;
+    }
+
+    .shot strong {
+      display: block;
+      margin-top: 6px;
+      color: #0b2545;
+      font-size: 13px;
+      text-align: center;
+    }
+
+    .diagram-image {
+      width: 100%;
+      max-height: 56mm;
+      object-fit: contain;
+      display: block;
+      border: 1px solid #cbd5e1;
+      background: white;
+      margin-top: 6px;
+    }
+
+    .diagram-image.large {
+      max-height: 180mm;
+    }
+
+    .footer {
+      position: absolute;
+      left: 16mm;
+      right: 16mm;
+      bottom: 9mm;
+      display: flex;
+      justify-content: space-between;
+      border-top: 1px solid #cbd5e1;
+      padding-top: 4px;
+      font-size: 11px;
+      color: #64748b;
+    }
+
+    @media print {
+      body {
+        background: white;
+      }
+
+      .page {
+        margin: 0;
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <section class="page cover">
+    <div>
+      <div class="logo-box">
+        <img src="main logo.png" alt="University Logo" />
+      </div>
+      <div class="cover-title">SBMS: Subscription and Billing Management System</div>
+      <p class="subtitle">A Full-Stack Lab Project Report</p>
+      <p class="subtitle"><strong>Course Title:</strong> Software Project Design and Development Lab</p>
+      <p class="subtitle"><strong>Course Code:</strong> CSE0613316</p>
+    </div>
+
+    <div class="meta-grid">
+      <div class="meta-card">
+        <h3>Submitted By</h3>
+        <p><strong>Mahbuba Afrose Tarin</strong><br />ID: 0432410005101032</p>
+        <p><strong>Nowshin Yeasmin</strong><br />ID: 0432410005101024</p>
+        <p><strong>Jannatul Ferdous Borsha</strong><br />ID: 0432410005101033</p>
+        <p><strong>Nusrat Binte Alam Tonni</strong><br />ID: 2215151154</p>
+        <p><strong>Department:</strong> Department of CSE</p>
+      </div>
+      <div class="meta-card">
+        <h3>Submitted To</h3>
+        <p><strong>Abrar Mahbub Tanim</strong><br />Lecturer</p>
+        <p><strong>Shad Ahmed</strong><br />Lecturer</p>
+        <p><strong>University:</strong> University of Information Technology and Science</p>
+      </div>
+    </div>
+
+    <div>
+      <p class="subtitle"><strong>Semester:</strong> Spring 26</p>
+      <p class="subtitle"><strong>Submission Date:</strong> 18/05/2026</p>
+      <p class="subtitle"><strong>University Name:</strong> University of Information Technology and Science</p>
+    </div>
+    <div class="footer"><span>SBMS Project Report</span><span>Page 1</span></div>
+  </section>
+
+  <section class="page">
+    <h2>2. CEP Form</h2>
+    <p>This Course End Project form summarizes the student, project, supervisor, and approval information required for departmental submission. The fields may be updated with official information before final printing.</p>
+
+    <h3>Student Information</h3>
+    <table>
+      <tr><th>Field</th><th>Information</th></tr>
+      <tr><td>Student Name and ID</td><td>Mahbuba Afrose Tarin - 0432410005101032<br />Nowshin Yeasmin - 0432410005101024<br />Jannatul Ferdous Borsha - 0432410005101033<br />Nusrat Binte Alam Tonni - 2215151154</td></tr>
+      <tr><td>Department</td><td>Department of CSE</td></tr>
+      <tr><td>Semester</td><td>Spring 26</td></tr>
+      <tr><td>University</td><td>University of Information Technology and Science</td></tr>
+    </table>
+
+    <h3>Project Information</h3>
+    <table>
+      <tr><th>Field</th><th>Information</th></tr>
+      <tr><td>Project Title</td><td>SBMS: Subscription and Billing Management System</td></tr>
+      <tr><td>Project Type</td><td>Course End Project / Lab Final Project</td></tr>
+      <tr><td>Course Title</td><td>Software Project Design and Development Lab</td></tr>
+      <tr><td>Course Code</td><td>CSE0613316</td></tr>
+      <tr><td>Technology Stack</td><td>React, Vite, Spring Boot, Spring Data JPA, MySQL, Maven</td></tr>
+      <tr><td>Project Domain</td><td>Subscription management, billing automation, invoice and payment tracking</td></tr>
+    </table>
+
+    <h3>Supervisor Information and Approval</h3>
+    <table>
+      <tr><th>Supervisor Name</th><td>Abrar Mahbub Tanim; Shad Ahmed</td></tr>
+      <tr><th>Designation</th><td>Lecturer</td></tr>
+      <tr><th>Department</th><td>Department of CSE</td></tr>
+      <tr><th>Approval Status</th><td class="placeholder">[Approved / Pending]</td></tr>
+    </table>
+
+    <h3>Signature Section</h3>
+    <table>
+      <tr><th>Role</th><th>Name</th><th>Signature</th><th>Date</th></tr>
+      <tr><td>Student</td><td>Mahbuba Afrose Tarin<br />Nowshin Yeasmin<br />Jannatul Ferdous Borsha<br />Nusrat Binte Alam Tonni</td><td></td><td>18/05/2026</td></tr>
+      <tr><td>Supervisor</td><td>Abrar Mahbub Tanim<br />Shad Ahmed</td><td></td><td></td></tr>
+      <tr><td>Department Approval</td><td class="placeholder">[Authorized Person]</td><td></td><td></td></tr>
+    </table>
+    <div class="footer"><span>CEP Form</span><span>Page 2</span></div>
+  </section>
+
+  <section class="page">
+    <h2>3. Project Proposal</h2>
+    <h3>3.1 Project Title</h3>
+    <p><strong>SBMS: Subscription and Billing Management System</strong></p>
+
+    <h3>3.2 Introduction</h3>
+    <p>The Subscription and Billing Management System is a full-stack software solution designed to automate customer subscription handling, billing cycles, invoice generation, payment recording, and notification delivery. The project is suitable for internet service provider workflows where customers purchase service plans and finance staff monitor billing operations.</p>
+    <p>From the provided SBMS documentation, the system focuses on recurring billing, subscription plan management, payment processing, renewal and cancellation handling, and reporting. The implemented project follows those goals using a React frontend, Spring Boot backend, and MySQL database.</p>
+
+    <h3>3.3 Problem Statement</h3>
+    <p>Many small service providers manage plans, subscriptions, invoices, and payments manually using spreadsheets or disconnected tools. This increases billing errors, delays payment tracking, creates poor visibility for administrators, and makes it difficult for customers to manage their own subscriptions. SBMS solves this by centralizing subscription, billing, payment, and notification operations in one system.</p>
+
+    <h3>3.4 Objectives</h3>
+    <ul>
+      <li>Develop a role-based subscription and billing management platform.</li>
+      <li>Allow administrators to create users, manage plans, and monitor system activity.</li>
+      <li>Allow customers to browse plans, subscribe, view invoices, pay bills, and receive notifications.</li>
+      <li>Allow finance officers to generate invoices, monitor payments, process refunds, and export billing data.</li>
+      <li>Maintain audit logs and dashboard summary reports for operational transparency.</li>
+    </ul>
+
+    <h3>3.5 Scope of the Project</h3>
+    <p>The project covers user authentication, role-based portals, subscription plan management, subscription lifecycle operations, invoice generation, simulated payments, refunds, reminders, notifications, audit logs, and dashboard reporting. It is designed for local deployment using XAMPP MySQL and can be extended for production by adding secure authentication, real payment gateways, and email/SMS integration.</p>
+
+    <h3>3.6 Expected Outcome</h3>
+    <p>The expected outcome is a working web application where administrators, customers, and finance officers can perform subscription and billing tasks through a user-friendly interface. The system should reduce manual work, improve billing accuracy, provide better financial visibility, and preserve subscription history through a relational database.</p>
+    <div class="footer"><span>Project Proposal</span><span>Page 3</span></div>
+  </section>
+
+  <section class="page">
+    <h2>4. Software Requirement Specification</h2>
+    <h3>4.1 Introduction</h3>
+    <p>The SRS describes the functional, non-functional, and system requirements for SBMS. The system includes three main user roles: Admin, Customer, and Finance Officer. It also includes automated system operations such as recurring billing, invoice generation, and notification creation.</p>
+
+    <h3>4.2 Purpose</h3>
+    <p>The purpose of SBMS is to provide a centralized platform for managing subscription plans, customer subscriptions, invoices, payments, refunds, reminders, and financial reporting. It reduces manual billing errors and improves operational efficiency.</p>
+
+    <h3>4.3 Intended Audience</h3>
+    <ul>
+      <li>Project supervisor and course evaluator</li>
+      <li>Students and developers maintaining the project</li>
+      <li>Admins managing subscription operations</li>
+      <li>Finance officers responsible for billing and reports</li>
+      <li>Customers using the self-service portal</li>
+    </ul>
+
+    <h3>4.4 Functional Requirements</h3>
+    <table>
+      <tr><th>Module</th><th>Requirements</th></tr>
+      <tr><td>Authentication</td><td>Login by role, seeded demo accounts, user registration by admin.</td></tr>
+      <tr><td>User Management</td><td>Create users, view active users, disable/delete users, assign roles.</td></tr>
+      <tr><td>Plan Management</td><td>Create subscription plans, define amount, billing cycle, tax rate, and deactivate plans.</td></tr>
+      <tr><td>Subscription</td><td>Buy subscription, pause, resume, cancel, activate, and upgrade plan.</td></tr>
+      <tr><td>Billing</td><td>Generate invoices, run recurring billing, send payment reminders.</td></tr>
+      <tr><td>Payment</td><td>Simulate invoice payment, monitor transactions, process refunds.</td></tr>
+      <tr><td>Notification</td><td>Store customer notifications for subscription, billing, payment, and reminder events.</td></tr>
+      <tr><td>Reporting</td><td>Show dashboard summary, audit logs, and finance JSON export.</td></tr>
+    </table>
+
+    <h3>4.5 Non-Functional Requirements</h3>
+    <ul>
+      <li><strong>Usability:</strong> Tabbed navigation and clear forms for smooth operation.</li>
+      <li><strong>Reliability:</strong> Database-backed records for invoices, subscriptions, and payments.</li>
+      <li><strong>Performance:</strong> Lightweight React UI and REST APIs for quick local response.</li>
+      <li><strong>Maintainability:</strong> Separate backend, frontend, and database layers.</li>
+      <li><strong>Security:</strong> Role-based UI behavior; production version should add Spring Security and password hashing.</li>
+    </ul>
+
+    <div class="footer"><span>SRS Documentation</span><span>Page 4</span></div>
+  </section>
+
+  <section class="page">
+    <h2>4.6 System Requirements</h2>
+    <p>The following hardware and software requirements are recommended for running the SBMS project smoothly in a local Windows development environment.</p>
+    <table>
+      <tr><th>Type</th><th>Requirement</th></tr>
+      <tr><td>CPU</td><td>Dual-core processor or better</td></tr>
+      <tr><td>RAM</td><td>Minimum 4 GB, recommended 8 GB</td></tr>
+      <tr><td>Storage</td><td>At least 1 GB free space for project, dependencies, and database</td></tr>
+      <tr><td>Operating System</td><td>Windows 10/11 recommended</td></tr>
+      <tr><td>Software</td><td>Java JDK, Maven, Node.js, npm, XAMPP MySQL, browser</td></tr>
+      <tr><td>Database</td><td>MySQL / MariaDB through XAMPP</td></tr>
+    </table>
+    <h2>5. SDLC Methodology</h2>
+    <h3>Chosen Methodology: Agile SDLC</h3>
+    <p>Agile SDLC is suitable for SBMS because the project contains multiple user-facing modules that can be developed and improved iteratively. The frontend screens, backend APIs, and database tables can be built in small increments, tested, and refined based on feedback.</p>
+
+    <table>
+      <tr><th>Agile Phase</th><th>SBMS Implementation</th></tr>
+      <tr><td>Requirement Gathering</td><td>Collected requirements from SBMS documentation, use case descriptions, ERD details, and expected lab report structure.</td></tr>
+      <tr><td>Planning</td><td>Identified modules: authentication, users, plans, subscriptions, billing, payments, notifications, reports, and frontend tabs.</td></tr>
+      <tr><td>Design</td><td>Designed relational entities and role-based UI workflows for Admin, Customer, and Finance Officer.</td></tr>
+      <tr><td>Development</td><td>Implemented Spring Boot REST APIs, React screens, MySQL persistence, and Windows startup scripts.</td></tr>
+      <tr><td>Testing</td><td>Verified frontend build, API behavior, database export, and local run/shutdown scripts.</td></tr>
+      <tr><td>Deployment</td><td>Prepared local deployment using XAMPP MySQL, Maven backend, and Vite frontend.</td></tr>
+      <tr><td>Maintenance</td><td>Improved UI tabs, modal behavior, delete actions, README, and database portability.</td></tr>
+    </table>
+    <div class="footer"><span>System Requirements and SDLC</span><span>Page 5</span></div>
+  </section>
+
+  <section class="page">
+    <h2>5. SDLC Methodology Continued</h2>
+    <h3>Sprint-Based Development</h3>
+    <table>
+      <tr><th>Sprint</th><th>Work Completed</th></tr>
+      <tr><td>Sprint 1</td><td>Database model, backend entities, repositories, and core services.</td></tr>
+      <tr><td>Sprint 2</td><td>Authentication, plans, subscriptions, billing, and notification APIs.</td></tr>
+      <tr><td>Sprint 3</td><td>React dashboard, role portals, tables, forms, and customer subscription flow.</td></tr>
+      <tr><td>Sprint 4</td><td>Professional UI tabs, modal improvements, delete actions, scripts, README, and database dump.</td></tr>
+    </table>
+
+    <h3>Benefits of Agile for This Project</h3>
+    <ul>
+      <li>Supports fast improvement of user interface and workflow issues.</li>
+      <li>Allows independent testing of backend APIs and frontend pages.</li>
+      <li>Encourages incremental delivery of working software.</li>
+      <li>Fits academic project development where feedback is frequent.</li>
+    </ul>
+    <div class="footer"><span>SDLC Methodology</span><span>Page 6</span></div>
+  </section>
+
+  <section class="page">
+    <h2>6. Software Design Diagrams</h2>
+    <h3>6.1 Use Case Diagram</h3>
+    <div class="diagram">
+      <div class="diagram-title">Use Case Overview</div>
+      <img class="diagram-image" src="system overview and usecase diagram.png" alt="System overview and use case diagram" />
+      <div class="flow">
+        <div class="box">Admin<br />Manage users, plans, subscriptions, reports</div>
+        <div class="arrow">--</div>
+        <div class="box">SBMS<br />Authentication, billing, notifications, audit logs</div>
+        <div class="arrow">--</div>
+        <div class="box">Customer<br />Subscribe, pay invoice, manage subscription</div>
+      </div>
+      <br />
+      <div class="flow">
+        <div class="box">Finance Officer<br />Invoices, payments, refunds, export</div>
+        <div class="arrow">--</div>
+        <div class="box">Automated Job<br />Recurring billing, invoice generation, reminders</div>
+      </div>
+    </div>
+
+    <h3>6.2 ER Diagram</h3>
+    <div class="diagram">
+      <div class="diagram-title">Core Database Entities</div>
+      <div class="erd-grid">
+        <div class="entity"><strong>app_users</strong><span>id PK</span><span>name</span><span>email</span><span>role</span><span>enabled</span></div>
+        <div class="entity"><strong>plans</strong><span>id PK</span><span>name</span><span>price</span><span>billing_cycle</span><span>active</span></div>
+        <div class="entity"><strong>subscriptions</strong><span>id PK</span><span>user_id FK</span><span>plan_id FK</span><span>status</span><span>start_date</span></div>
+        <div class="entity"><strong>invoices</strong><span>id PK</span><span>subscription_id FK</span><span>amount</span><span>due_date</span><span>status</span></div>
+        <div class="entity"><strong>payments</strong><span>id PK</span><span>invoice_id FK</span><span>transaction_id</span><span>amount</span><span>payment_status</span></div>
+        <div class="entity"><strong>notifications</strong><span>id PK</span><span>user_id FK</span><span>subject</span><span>message</span><span>sent_at</span></div>
+      </div>
+    </div>
+
+    <div class="footer"><span>Software Design Diagrams</span><span>Page 7</span></div>
+  </section>
+
+  <section class="page">
+    <h2>6. Software Design Diagrams Continued</h2>
+    <h3>6.3 Activity Diagram</h3>
+    <div class="diagram">
+      <div class="diagram-title">Customer Subscription Activity Flow</div>
+      <img class="diagram-image large" src="activitydiagram.png" alt="Activity diagram for SBMS" />
+      <div class="flow">
+        <div class="box">Login</div><div class="arrow">-></div>
+        <div class="box">Browse Plans</div><div class="arrow">-></div>
+        <div class="box">Subscribe</div><div class="arrow">-></div>
+        <div class="box">Invoice</div><div class="arrow">-></div>
+        <div class="box">Payment</div>
+      </div>
+    </div>
+    <div class="footer"><span>Activity Diagram</span><span>Page 8</span></div>
+  </section>
+
+  <section class="page">
+    <h2>6. Software Design Diagrams Continued</h2>
+    <h3>6.4 DFD Level 0</h3>
+    <div class="diagram">
+      <div class="diagram-title">DFD Level 0</div>
+      <img class="diagram-image large" src="dfd-level0png" alt="DFD Level 0 for SBMS" />
+      <div class="flow">
+        <div class="box">Admin / Customer / Finance Officer</div><div class="arrow">-></div>
+        <div class="box">SBMS Web Application</div><div class="arrow">-></div>
+        <div class="box">MySQL Database</div>
+      </div>
+    </div>
+    <div class="footer"><span>DFD Level 0</span><span>Page 9</span></div>
+  </section>
+
+  <section class="page">
+    <h2>6. Software Design Diagrams Continued</h2>
+    <h3>6.5 DFD Level 1</h3>
+    <div class="diagram">
+      <div class="diagram-title">DFD Level 1</div>
+      <img class="diagram-image large" src="dfd level 1.png" alt="DFD Level 1 for SBMS" />
+      <div class="flow">
+        <div class="box">Dashboard</div><div class="arrow">-></div>
+        <div class="box">API</div><div class="arrow">-></div>
+        <div class="box">Service Layer</div><div class="arrow">-></div>
+        <div class="box">Database</div>
+      </div>
+    </div>
+    <div class="footer"><span>DFD Level 1</span><span>Page 10</span></div>
+  </section>
+
+  <section class="page">
+    <h2>7. Software Development Tools</h2>
+    <table>
+      <tr><th>Category</th><th>Tools / Technologies</th><th>Purpose</th></tr>
+      <tr><td>Programming Languages</td><td>Java, JavaScript, SQL, PowerShell, Shell Script</td><td>Backend, frontend, database, and automation scripts.</td></tr>
+      <tr><td>Backend Framework</td><td>Spring Boot, Spring Web, Spring Data JPA</td><td>REST API development and database access.</td></tr>
+      <tr><td>Frontend Framework</td><td>React with Vite</td><td>Single-page web interface and fast development server.</td></tr>
+      <tr><td>Database</td><td>MySQL / MariaDB using XAMPP</td><td>Persistent storage for users, plans, subscriptions, invoices, payments, notifications, and audit logs.</td></tr>
+      <tr><td>Build Tools</td><td>Maven, npm</td><td>Backend and frontend dependency/build management.</td></tr>
+      <tr><td>Version Control</td><td>Git, GitHub</td><td>Source code management and repository hosting.</td></tr>
+      <tr><td>Operating System</td><td>Windows</td><td>Target development environment.</td></tr>
+      <tr><td>IDE / Editors</td><td>IntelliJ IDEA, VS Code</td><td>Code editing, debugging, and project management.</td></tr>
+      <tr><td>API Testing</td><td>Browser, Postman or cURL</td><td>Testing REST endpoints and API responses.</td></tr>
+    </table>
+    <div class="footer"><span>Software Development Tools</span><span>Page 11</span></div>
+  </section>
+
+  <section class="page">
+    <h2>8. Software Development</h2>
+    <h3>8.1 System Architecture</h3>
+    <p>SBMS follows a layered client-server architecture. The frontend is built with React and communicates with the backend through REST API calls. The backend is built with Spring Boot and uses controllers, services, repositories, and JPA entities. MySQL stores all persistent records.</p>
+
+    <div class="diagram">
+      <div class="diagram-title">Architecture Diagram</div>
+      <div class="flow">
+        <div class="box">React Frontend<br />Vite SPA</div><div class="arrow">REST</div>
+        <div class="box">Spring Boot API<br />Controllers</div><div class="arrow">Service Calls</div>
+        <div class="box">Business Services<br />Billing, Audit, Notification</div><div class="arrow">JPA</div>
+        <div class="box">MySQL Database</div>
+      </div>
+    </div>
+
+    <h3>8.2 Frontend Development</h3>
+    <p>The frontend is implemented in React. It contains a login screen and a role-based dashboard. The dashboard uses a professional navy top bar and tabbed management sections so that large tables and forms do not appear on one crowded page. Admin, Customer, and Finance Officer screens display only the selected data section at a time.</p>
+
+    <h3>8.3 Backend Development</h3>
+    <p>The backend exposes REST endpoints for authentication, users, plans, subscriptions, billing, notifications, and reports. Controllers receive HTTP requests, services apply business rules, repositories access MySQL tables, and JPA entities define the relational data model.</p>
+
+    <h3>8.4 API Testing</h3>
+    <p>API endpoints can be tested through Postman, cURL, or the browser. Examples include login, fetching plans, creating a subscription, generating invoices, posting payments, sending reminders, and exporting report data from the frontend.</p>
+    <div class="footer"><span>Software Development</span><span>Page 12</span></div>
+  </section>
+
+  <section class="page">
+    <h2>8.5 Database Implementation</h2>
+    <p>The database follows the ERD provided in the project documentation. The implementation uses entities such as AppUser, Plan, Subscription, Invoice, Payment, Notification, and AuditLog. Relationships are maintained with foreign keys through JPA annotations.</p>
+
+    <table>
+      <tr><th>Table</th><th>Purpose</th></tr>
+      <tr><td>app_users</td><td>Stores user identity, email, role, enabled status, and MFA flag.</td></tr>
+      <tr><td>plans</td><td>Stores subscription plan name, description, amount, billing cycle, tax rate, and active status.</td></tr>
+      <tr><td>subscriptions</td><td>Connects users with plans and stores lifecycle status.</td></tr>
+      <tr><td>invoices</td><td>Stores billing amount, due date, and invoice status for subscriptions.</td></tr>
+      <tr><td>payments</td><td>Stores payment amount, transaction ID, status, payment date, and invoice reference.</td></tr>
+      <tr><td>notifications</td><td>Stores notification subject, message, user, and sent time.</td></tr>
+      <tr><td>audit_logs</td><td>Stores actor, action, details, and timestamp for traceability.</td></tr>
+    </table>
+
+    <h3>Sample SQL Export</h3>
+    <p>The project includes a portable database dump file named <strong>db.sql</strong>. It can be imported into another XAMPP MySQL installation to transfer the current project data.</p>
+    <div class="diagram">
+      <code>C:\xampp\mysql\bin\mysql.exe -u root &lt; db.sql</code>
+    </div>
+
+    <h2>8.7 GitHub Repository</h2>
+    <table>
+      <tr><th>Item</th><th>Details</th></tr>
+      <tr><td>Repository Link</td><td>https://github.com/afrose0/sbms</td></tr>
+      <tr><td>Branch</td><td>main</td></tr>
+      <tr><td>Important Folders</td><td>backend, frontend, database, sbmsDOC, report</td></tr>
+      <tr><td>Commit History Screenshot</td><td class="placeholder">[Insert screenshot after pushing to GitHub]</td></tr>
+    </table>
+    <div class="footer"><span>Database and Repository</span><span>Page 13</span></div>
+  </section>
+
+  <section class="page">
+    <h2>8.6 Screenshots Section - Authentication and Dashboard</h2>
+    <p>The following screenshots show the implemented SBMS frontend screens. Images are placed in a larger format for better visibility in the final PDF.</p>
+    <div class="screenshot-grid">
+      <div class="shot"><img src="login-page.png" alt="Login page" /><strong>Login Page</strong></div>
+      <div class="shot"><img src="admin-dashboard.png" alt="Admin dashboard" /><strong>Admin Dashboard</strong></div>
+    </div>
+    <div class="footer"><span>Screenshots</span><span>Page 14</span></div>
+  </section>
+
+  <section class="page">
+    <h2>8.6 Screenshots Section - Admin Management</h2>
+    <div class="screenshot-grid">
+      <div class="shot"><img src="admin-user-mangement.png" alt="Admin user management" /><strong>Admin User Management</strong></div>
+      <div class="shot"><img src="admin-plan-management.png" alt="Admin plan management" /><strong>Admin Plan Management</strong></div>
+    </div>
+    <div class="footer"><span>Screenshots</span><span>Page 15</span></div>
+  </section>
+
+  <section class="page">
+    <h2>8.6 Screenshots Section - Customer Portal</h2>
+    <div class="screenshot-grid">
+      <div class="shot"><img src="customer-plans.png" alt="Customer plans" /><strong>Customer Plans</strong></div>
+      <div class="shot"><img src="customer-subscription.png" alt="Customer subscriptions" /><strong>Customer Subscriptions</strong></div>
+      <div class="shot"><img src="customer-invoice.png" alt="Customer invoices" /><strong>Customer Invoices</strong></div>
+    </div>
+    <div class="footer"><span>Screenshots</span><span>Page 16</span></div>
+  </section>
+
+  <section class="page">
+    <h2>8.6 Screenshots Section - Finance Portal</h2>
+    <div class="screenshot-grid">
+      <div class="shot"><img src="finance-subscription-management.png" alt="Finance subscription management" /><strong>Finance Subscription Management</strong></div>
+      <div class="shot"><img src="finance-invoice-management.png" alt="Finance invoice management" /><strong>Finance Invoice Management</strong></div>
+    </div>
+    <div class="footer"><span>Screenshots</span><span>Page 17</span></div>
+  </section>
+
+  <section class="page">
+    <h2>9. Gantt Chart</h2>
+    <p>The following week-wise Gantt chart shows the planned development timeline for SBMS.</p>
+    <table>
+      <tr><th>Task</th><th>Week 1</th><th>Week 2</th><th>Week 3</th><th>Week 4</th><th>Week 5</th><th>Week 6</th></tr>
+      <tr><td>Requirement Analysis</td><td>Done</td><td></td><td></td><td></td><td></td><td></td></tr>
+      <tr><td>System Design</td><td>Done</td><td>Done</td><td></td><td></td><td></td><td></td></tr>
+      <tr><td>Database Design</td><td></td><td>Done</td><td>Done</td><td></td><td></td><td></td></tr>
+      <tr><td>Backend Development</td><td></td><td></td><td>Done</td><td>Done</td><td></td><td></td></tr>
+      <tr><td>Frontend Development</td><td></td><td></td><td></td><td>Done</td><td>Done</td><td></td></tr>
+      <tr><td>Testing and Debugging</td><td></td><td></td><td></td><td></td><td>Done</td><td>Done</td></tr>
+      <tr><td>Documentation</td><td></td><td></td><td></td><td></td><td></td><td>Done</td></tr>
+    </table>
+
+    <h2>10. Tentative Budget</h2>
+    <table>
+      <tr><th>Item</th><th>Estimated Cost</th><th>Remarks</th></tr>
+      <tr><td>Development PC</td><td>Existing</td><td>Used student/developer computer</td></tr>
+      <tr><td>XAMPP / MySQL</td><td>BDT 0</td><td>Free local database server</td></tr>
+      <tr><td>Java, Maven, Node.js</td><td>BDT 0</td><td>Open-source tools</td></tr>
+      <tr><td>IDE / Editor</td><td>BDT 0</td><td>VS Code / IntelliJ Community or student license</td></tr>
+      <tr><td>Internet</td><td>BDT 1000</td><td>Research, dependency download, GitHub push</td></tr>
+      <tr><td>Electricity</td><td>BDT 1500</td><td>Development and testing period</td></tr>
+      <tr><td>Domain / Hosting</td><td>BDT 0</td><td>Not deployed publicly in current version</td></tr>
+      <tr><td>Miscellaneous</td><td>BDT 800</td><td>Documentation and printing support</td></tr>
+      <tr><th>Total Estimated Cost</th><th>BDT 3300</th><th>Academic/local implementation</th></tr>
+    </table>
+
+    <h2>8.8 Deployment Link</h2>
+    <p>The current implementation is prepared for local deployment using XAMPP MySQL, Spring Boot backend, and Vite frontend. A cloud deployment link is not included in this version.</p>
+    <table>
+      <tr><th>Deployment Item</th><th>Value</th></tr>
+      <tr><td>Frontend Local URL</td><td>http://localhost:5173</td></tr>
+      <tr><td>Backend Local URL</td><td>http://localhost:8080</td></tr>
+      <tr><td>Database</td><td>sbms_db on XAMPP MySQL</td></tr>
+      <tr><td>Future Deployment</td><td>AWS, DigitalOcean, Render, Railway, or VPS</td></tr>
+    </table>
+    <div class="footer"><span>Gantt Chart and Budget</span><span>Page 18</span></div>
+  </section>
+
+  <section class="page">
+    <h2>11. Conclusion</h2>
+    <p>The Subscription and Billing Management System successfully demonstrates a complete full-stack solution for managing subscription-based business operations. It includes role-based access for Admin, Customer, and Finance Officer users, along with plan management, subscription lifecycle actions, billing, payment simulation, refund handling, notification storage, audit logs, and dashboard reports.</p>
+
+    <h3>Achievements</h3>
+    <ul>
+      <li>Implemented a working React and Spring Boot application.</li>
+      <li>Designed a relational MySQL database based on SBMS ERD documentation.</li>
+      <li>Created separate management workflows for Admin, Customer, and Finance Officer.</li>
+      <li>Improved usability with professional top navigation, tabs, clearer forms, and stable modals.</li>
+      <li>Prepared Windows run/shutdown scripts, README documentation, and database export.</li>
+    </ul>
+
+    <h3>Challenges Faced</h3>
+    <ul>
+      <li>Keeping large admin, customer, and finance tables manageable in the frontend.</li>
+      <li>Maintaining safe delete behavior without breaking existing subscription history.</li>
+      <li>Handling local Windows environment differences such as PowerShell script restrictions and missing shell commands.</li>
+      <li>Designing a database relationship model that supports billing history and future reporting.</li>
+    </ul>
+
+    <h3>Future Improvements</h3>
+    <ul>
+      <li>Add Spring Security, BCrypt password hashing, and JWT/session authentication.</li>
+      <li>Integrate real payment gateways such as Stripe, PayPal, bKash, or SSLCommerz.</li>
+      <li>Add email/SMS notifications for payment reminders and subscription updates.</li>
+      <li>Add advanced analytics such as revenue trends, churn reports, and customer segmentation.</li>
+      <li>Deploy using Docker, Kubernetes, or cloud hosting.</li>
+      <li>Add a mobile application for customers.</li>
+      <li>Use AI-based billing risk analysis and churn prediction in future versions.</li>
+    </ul>
+
+    <h3>Learning Outcomes</h3>
+    <p>This project improved practical understanding of full-stack web development, REST API design, relational database modeling, role-based workflows, frontend usability, local deployment, documentation, and project packaging for GitHub submission.</p>
+
+    <h3>Final Statement</h3>
+    <p>SBMS provides a strong academic foundation for a real-world subscription and billing platform. With production-grade security, payment integration, and deployment improvements, it can be extended into a practical solution for small internet service providers or subscription-based businesses.</p>
+    <div class="footer"><span>Conclusion</span><span>Page 19</span></div>
+  </section>
+</body>
+</html>
