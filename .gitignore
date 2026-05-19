@@ -4,3 +4,5 @@ node_modules/
 dist/
 .env
 *.log
+backend/.mvn/wrapper/apache-maven-*/
+backend/.mvn/wrapper/*.zip
